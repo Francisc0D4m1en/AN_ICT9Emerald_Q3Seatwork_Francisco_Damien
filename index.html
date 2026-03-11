@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Seatwork 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-image: url('bgimg.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .box {
+            background-color: #f2f2f2;
+            padding: 30px;
+            border-radius: 10px;
+            width: 420px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        p.subtitle {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: 'Lexend', sans-serif;
+            width: 300px;
+            height: 50px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #5ba0f5;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            width: 300px;
+            height: 50px;
+            font-size: 15px;
+            font-family: 'Lexend', sans-serif;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3a87e8;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        /* Section label above each group */
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            margin: 14px 0 6px;
+        }
+
+        /* Outer card row */
+        .result-row {
+            background: white;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 6px;
+        }
+
+        /* Car/dealership name inside the card */
+        .result-row .name {
+            font-weight: 700;
+        }
+
+        /* Price range or address inside the card */
+        .result-row .detail {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .error {
+            color: #c0392b;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .discount {
+            background: #e8f4e8;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        a {
+            color: #5ba0f5;
+            text-decoration: none;
+            font-size: 11px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+
+        <h1>Car Locator</h1>
+        <p class="subtitle">Enter your budget and we'll find the right car for you.</p>
+        <h2 style="font-size:14px; font-weight:600; color:#444; margin-bottom:10px;">Enter your budget (PHP):</h2>
+        <input type="number" id="budget" placeholder="e.g. 1000000">
+        <br>
+        <button onclick="locateCar()">Find Cars</button>
+        <div id="result"></div>
+        <footer>
+            Source: <a href="https://www.toyota.com.ph" target="_blank">Toyota PH, </a> 
+            <a href="https://www.mitsubishi-motors.com.ph" target="_blank">Mitsubishi PH, </a> 
+            <a href="https://www.porsche.com/philippines" target="_blank">Porsche PH</a> 
+            <a href="https://www.bmw.com.ph" target="_blank">BMW PH, </a> 
+            <a href="https://www.tesla.com/en_ph" target="_blank">Tesla PH, </a> 
+            <a href="https://www.byd.com/ph" target="_blank">BYD PH, </a> 
+            <a href="https://www.hondacars.com.ph" target="_blank">Honda PH</a>
+            &nbsp;|&nbsp; &copy; Francisco
+        </footer>
+
+    </div>
+
+    <script>
+
+        // Arrays storing car names and price ranges
+        let carNames  = ["Toyota Wigo", "Toyota Vios", "Mitsubishi Mirage", "Mitsubishi Montero", "Honda City", "BYD Atto 3", "BYD Seal", "Tesla Model 3", "Tesla Model Y", "BMW 3 Series", "BMW X5", "Porsche Cayenne", "Porsche 911"];
+        let carRanges = ["PHP 548,000 - PHP 658,000", "PHP 789,000 - PHP 985,000", "PHP 648,000 - PHP 778,000", "PHP 1,498,000 - PHP 1,898,000", "PHP 898,000 - PHP 1,098,000", "PHP 1,599,000 - PHP 1,799,000", "PHP 1,999,000 - PHP 2,399,000", "PHP 2,900,000 - PHP 3,800,000", "PHP 3,200,000 - PHP 4,500,000", "PHP 3,500,000 - PHP 5,500,000", "PHP 6,500,000 - PHP 9,000,000", "PHP 8,500,000 - PHP 15,000,000", "PHP 12,000,000 - PHP 22,000,000"];
+        // carNames[0] and carRanges[0] belong to the same car, and so on
+
+        // Main function - runs when the button is clicked
+        function locateCar() {
+
+            // Read the budget from the input and convert it to a Number
+            let budget = Number(document.getElementById("budget").value);
+
+            // String variable that holds all the HTML we will display
+            let output = "";
+
+            // Boolean - tracks if at least one car was found
+            let found = false;
+
+            // Booleans - track which brands have matching cars, used to filter dealerships
+            let showToyota     = false;
+            let showMitsubishi = false;
+            let showHonda      = false;
+            let showBYD        = false;
+            let showTesla      = false;
+            let showBMW        = false;
+            let showPorsche    = false;
+            // Set to false automatically to hide dealership elements, will be set to true if a matching car from said dealerships are found within the price range
+
+            // Validate input - stop if budget is empty or zero
+            if (!budget || budget <= 0) {
+                document.getElementById("result").innerHTML = "<p class='error'>Please enter a valid budget.</p>";
+                return;
+            }
+
+            // CARS SECTION
+            // Checks the budget against each car's price range and add to output if it matches
+            output = output + "<div class='section-label'>Recommended Cars</div>";
+
+            if (budget >= 548000) {
+                // Toyota Wigo
+                output = output + "<div class='result-row'><div class='name'>" + carNames[0] + "</div><div class='detail'>" + carRanges[0] + "</div></div>";
+                found = true;
+                showToyota = true;
+                // Showtoyota and other "show" variables are used so when a specific car is recommended, only dealerships that sell that car will be shown in the next section
+            }
+            if (budget >= 648000) {
+                // Mitsubishi Mirage
+                output = output + "<div class='result-row'><div class='name'>" + carNames[2] + "</div><div class='detail'>" + carRanges[2] + "</div></div>";
+                found = true;
+                showMitsubishi = true;
+            }
+            if (budget >= 789000) {
+                // Toyota Vios
+                output = output + "<div class='result-row'><div class='name'>" + carNames[1] + "</div><div class='detail'>" + carRanges[1] + "</div></div>";
+                found = true;
+                showToyota = true;
+            }
+            if (budget >= 898000) {
+                // Honda City
+                output = output + "<div class='result-row'><div class='name'>" + carNames[4] + "</div><div class='detail'>" + carRanges[4] + "</div></div>";
+                found = true;
+                showHonda = true;
+            }
+            if (budget >= 1498000) {
+                // Mitsubishi Montero
+                output = output + "<div class='result-row'><div class='name'>" + carNames[3] + "</div><div class='detail'>" + carRanges[3] + "</div></div>";
+                found = true;
+                showMitsubishi = true;
+            }
+            if (budget >= 1599000) {
+                // BYD Atto 3
+                output = output + "<div class='result-row'><div class='name'>" + carNames[5] + "</div><div class='detail'>" + carRanges[5] + "</div></div>";
+                found = true;
+                showBYD = true;
+            }
+            if (budget >= 1999000) {
+                // BYD Seal
+                output = output + "<div class='result-row'><div class='name'>" + carNames[6] + "</div><div class='detail'>" + carRanges[6] + "</div></div>";
+                found = true;
+                showBYD = true;
+            }
+            if (budget >= 2900000) {
+                // Tesla Model 3
+                output = output + "<div class='result-row'><div class='name'>" + carNames[7] + "</div><div class='detail'>" + carRanges[7] + "</div></div>";
+                found = true;
+                showTesla = true;
+            }
+            if (budget >= 3200000) {
+                // Tesla Model Y
+                output = output + "<div class='result-row'><div class='name'>" + carNames[8] + "</div><div class='detail'>" + carRanges[8] + "</div></div>";
+                found = true;
+                showTesla = true;
+            }
+            if (budget >= 3500000) {
+                // BMW 3 Series
+                output = output + "<div class='result-row'><div class='name'>" + carNames[9] + "</div><div class='detail'>" + carRanges[9] + "</div></div>";
+                found = true;
+                showBMW = true;
+            }
+            if (budget >= 6500000) {
+                // BMW X5
+                output = output + "<div class='result-row'><div class='name'>" + carNames[10] + "</div><div class='detail'>" + carRanges[10] + "</div></div>";
+                found = true;
+                showBMW = true;
+            }
+            if (budget >= 8500000) {
+                // Porsche Cayenne
+                output = output + "<div class='result-row'><div class='name'>" + carNames[11] + "</div><div class='detail'>" + carRanges[11] + "</div></div>";
+                found = true;
+                showPorsche = true;
+            }
+            if (budget >= 12000000) {
+                // Porsche 911
+                output = output + "<div class='result-row'><div class='name'>" + carNames[12] + "</div><div class='detail'>" + carRanges[12] + "</div></div>";
+                found = true;
+                showPorsche = true;
+            }
+
+            // If no car matched, show error instead
+            if (found == false) {
+                document.getElementById("result").innerHTML = "<p class='error'>Budget too low. Try PHP 548,000 or more.</p>";
+                return;
+            }
+
+            // DEALERSHIPS SECTION
+            // Only shows dealerships whose brand has a matching car above
+            output = output + "<div class='section-label'>Dealerships</div>";
+
+            if (showToyota == true) {
+                output = output + "<div class='result-row'><div class='name'>Toyota Angeles</div><div class='detail'>MacArthur Highway, Balibago, Angeles City</div></div>";
+            }
+            if (showMitsubishi == true) {
+                output = output + "<div class='result-row'><div class='name'>Mitsubishi Angeles</div><div class='detail'>MacArthur Highway, Angeles City</div></div>";
+            }
+            if (showHonda == true) {
+                output = output + "<div class='result-row'><div class='name'>Honda Cars Pampanga</div><div class='detail'>MacArthur Highway, San Fernando, Pampanga</div></div>";
+            }
+            if (showBYD == true) {
+                output = output + "<div class='result-row'><div class='name'>BYD Philippines</div><div class='detail'>Quezon Ave, Quezon City</div></div>";
+            }
+            if (showTesla == true) {
+                output = output + "<div class='result-row'><div class='name'>Tesla Philippines</div><div class='detail'>Bonifacio Global City, Taguig</div></div>";
+            }
+            if (showBMW == true) {
+                output = output + "<div class='result-row'><div class='name'>BMW Manila (CATS)</div><div class='detail'>Bonifacio Global City, Taguig</div></div>";
+            }
+            if (showPorsche == true) {
+                output = output + "<div class='result-row'><div class='name'>Porsche Centre Manila</div><div class='detail'>Rockwell Drive, Makati City</div></div>";
+            }
+
+            // DISCOUNT SECTION
+            if (budget >= 1500000) {
+                // Calculate 3% of the budget as the estimated discount
+                let discount = budget * 0.03;
+                output = output + "<div class='discount'>Eligible for dealer discount! Est. savings: PHP " + discount + "</div>";
+            }
+
+            // displays final output in the result div
+            document.getElementById("result").innerHTML = output;
+        }
+
+    </script>
+</body>
+</html>
